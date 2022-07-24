@@ -163,3 +163,85 @@ Today was a very long and good day and I made lot of progress.
 # 7/20  
 Dad gave 2 CIOMS forms and 2 MedWatch forms for me to test my data scanning code on. I had to use some resizing code since the images were too big. Here is the outcome for one page of a CIOMS file, it just highlighted all boxes of data:  
 <img width="685" alt="image" src="https://user-images.githubusercontent.com/109536245/180107424-ee27caf4-46b0-4014-a3c3-0e9201baf2a3.png">  
+# 7/21
+I began thinking of ideas on how to find specific data in an image, like in the CIOMS form. I had an idea, instead of making pytesseract read the whole thing, make it read only a certain part of the image, where the data is located. I planned on doing this by giving the code certain coordinates to read within. Finally, I decided I would do this by cropping the image. I found code on Geeksforgeeks, that would open the image you provided, and you could click anywhere on the image and it would give you the coordinates of where you clicked. Here is the code:  
+    # importing the module
+    import cv2
+      
+    # function to display the coordinates of
+    # of the points clicked on the image
+    def click_event(event, x, y, flags, params):
+     
+        # checking for left mouse clicks
+        if event == cv2.EVENT_LBUTTONDOWN:
+     
+            # displaying the coordinates
+            # on the Shell
+            print(x, ' ', y)
+     
+            # displaying the coordinates
+            # on the image window
+            font = cv2.FONT_HERSHEY_SIMPLEX
+            cv2.putText(img, str(x) + ',' +
+                        str(y), (x,y), font,
+                        1, (255, 0, 0), 2)
+            cv2.imshow('image', img)
+ 
+        # checking for right mouse clicks    
+        if event==cv2.EVENT_RBUTTONDOWN:
+     
+            # displaying the coordinates
+            # on the Shell
+            print(x, ' ', y)
+ 
+            # displaying the coordinates
+            # on the image window
+            font = cv2.FONT_HERSHEY_SIMPLEX
+            b = img[y, x, 0]
+            g = img[y, x, 1]
+            r = img[y, x, 2]
+            cv2.putText(img, str(b) + ',' +
+                        str(g) + ',' + str(r),
+                        (x,y), font, 1,
+                        (255, 255, 0), 2)
+            cv2.imshow('image', img)
+ 
+    # driver function
+    if __name__=="__main__":
+     
+            # reading the image
+        img = cv2.imread('ocrtest.jpg', 1)
+ 
+        # displaying the image
+        cv2.imshow('image', img)
+     
+        # setting mouse handler for the image
+        # and calling the click_event() function
+        cv2.setMouseCallback('image', click_event)
+     
+        # wait for a key to be pressed to exit
+        cv2.waitKey(0)
+     
+        # close the window
+        cv2.destroyAllWindows()  
+If the code didn't formate correctly, here is where I got it from: https://www.geeksforgeeks.org/displaying-the-coordinates-of-the-points-clicked-on-the-image-using-python-opencv/  
+Using this, I found the coordinates for each box of data, like patient initials, country, date, etc. Then, I had code that would crop the image to the coordinates I inputted and save it as a new one. Then, pytesseract would read that new cropped image. I did this for many boxes, up to box number 7. Link to the jupyter notebook with this program: http://localhost:8889/notebooks/OneDrive/Desktop/Scanning%20part%20of%20a%20page/scanning%20part%20of%20CIOMS%20form.ipynb  
+However, this method is not efficient. Different companies might use different sizes of the form, meaning that the coordinates I used on my forms might not match the exact data on their forms. Also, the current code on the jupyter notebook link is showing an error, because I added code at the beginning that converted the cioms pdf to jpg, instead of using an external website. So now I am in the process of finding new coordinates, since the pdf-jpg converted code I used and the pdf-jpg converter website produce different sized images. However, I don't think I will continue finding all the new coordinates, because as I mentioned, this whole process is not efficient. However, I learned a lot and had fun doing this with the coordinate finder code.
+# 7/24
+Today, I spent a lot of time trying to learn more RegEx using this website, and it was pretty helpful: https://automatetheboringstuff.com/chapter7/  
+I made some new patterns, like for finding an email:  
+    emailRegex = re.compile(r'''(  
+    [a-zA-Z0-9._%+-]+      # username  
+    @                      # @ symbol  
+    [a-zA-Z0-9.-]+         # domain name  
+    (\.[a-zA-Z]{2,4})      # dot-something  
+           )''', re.VERBOSE)  
+ 
+and for finding a phone number:
+`phoneNumRegex = re.compile(r'\d\d\d-\d\d\d-\d\d\d\d')`  
+and for finding a name (first and last):
+`nameRegex = re.compile(r'([A-Z][a-z]*)[\s-]([A-Z][a-z]*)')`  
+and for finding a number heading ( like 1. or 13. ):
+    `numberHeading = '([1-9]*)[\.]'`   
+I put these new RegEx codes I made into the RegEx code I used on 7/19 ( scroll up), and it was able to find them on the fake invoice document.  
+
