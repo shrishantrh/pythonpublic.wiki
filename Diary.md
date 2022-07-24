@@ -230,12 +230,12 @@ However, this method is not efficient. Different companies might use different s
 # 7/24
 Today, I spent a lot of time trying to learn more RegEx using this website, and it was pretty helpful: https://automatetheboringstuff.com/chapter7/  
 I made some new patterns, like for finding an email:  
-    emailRegex = re.compile(r'''(  
-    [a-zA-Z0-9._%+-]+      # username  
-    @                      # @ symbol  
-    [a-zA-Z0-9.-]+         # domain name  
-    (\.[a-zA-Z]{2,4})      # dot-something  
-           )''', re.VERBOSE)  
+        emailRegex = re.compile(r'''(  
+        [a-zA-Z0-9._%+-]+      # username  
+        @                      # @ symbol  
+        [a-zA-Z0-9.-]+         # domain name  
+        (\.[a-zA-Z]{2,4})      # dot-something  
+               )''', re.VERBOSE)  
  
 and for finding a phone number:
 `phoneNumRegex = re.compile(r'\d\d\d-\d\d\d-\d\d\d\d')`  
