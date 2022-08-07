@@ -245,7 +245,7 @@ and for finding a number heading ( like 1. or 13. ):
     `numberHeading = '([1-9]*)[\.]'`   
 I put these new RegEx codes I made into the RegEx code I used on 7/19 ( scroll up), and it was able to find them on the fake invoice document.  
 
-#8/2  
+# 8/2  
 I spend many days trying to figure out how to find data using Regular Expression (regex), but I could never get fully accurate data. I also don't know how to find data after a heading, for example "2. Country: USA", I can make it read the "2." but I don't know how make it read just past that and get the actual data,"Country: USA".  
 
 I went back to my old idea of using coordinates. Previously, what I had done was use a program to give me the coordinates of where I clicked on an image, and then manually input that data into a separate program which would crop the image to the coordinates I fed it, and then it would perform the basic pytesseract code within that region. However, the process of manually inputting the coordinates from one program into another took too long, and the code would be unnecessarily lengthy, having to retype the ocr code for each data box.  
